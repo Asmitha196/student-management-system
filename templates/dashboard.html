@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | Student Management{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="mb-0">Dashboard</h2>
+        <small class="text-muted">Overview of student records</small>
+    </div>
+    <a class="btn btn-primary" href="{% url 'student_add' %}">Add Student</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-muted mb-1">Total Students</p>
+                <h3 class="mb-0">{{ total_students }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-muted mb-1">Total Courses</p>
+                <h3 class="mb-0">{{ total_courses }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 col-lg-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-muted mb-2">Students by Year</p>
+                {% if students_per_year %}
+                    <ul class="list-group list-group-flush">
+                        {% for item in students_per_year %}
+                            <li class="list-group-item d-flex justify-content-between px-0">
+                                <span>Year {{ item.year }}</span>
+                                <strong>{{ item.total }}</strong>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted mb-0">No student data available.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<a class="btn btn-outline-dark" href="{% url 'student_list' %}">Go to Student List</a>
+{% endblock %}
